@@ -52,10 +52,10 @@ therefore live in `remark` records rather than inline strings, the same way
 images live in `media` records.
 
 The record being described points to its remarks with an `at-uri` field
-named for the Darwin Core term plus an `ID` suffix, e.g.
-`occurrence.occurrenceRemarksID`. Everywhere else in these lexicons, a
-field named for a Darwin Core term holds that term's value; the suffix
-keeps it that way, so a consumer mapping fields by name skips the
+named for the Darwin Core term plus DwC-DP's `_fk` suffix, e.g.
+`occurrence.occurrenceRemarks_fk` (see [Key Suffixes](#key-suffixes-_pk-and-_fk)).
+Everywhere else in these lexicons, a field named for a Darwin Core term
+holds that term's value; the suffix keeps it that way, so a consumer mapping fields by name skips the
 reference instead of exporting an AT-URI as remarks text. The direction of
 that reference matters:
 
@@ -68,7 +68,7 @@ that reference matters:
   scan of the author's entire remark collection, since `listRecords` cannot
   filter.
 - **Cardinality is enforced.** An occurrence has at most one
-  `occurrenceRemarksID`, so consumers never need a rule for picking among
+  `occurrenceRemarks_fk`, so consumers never need a rule for picking among
   several (though AppViews do).
 - **Remarks can't be spoofed.** Author intent is explicit, rather than
   preserved by a convention like most recently-created remark referencing a
@@ -89,6 +89,29 @@ points at a remark about that record.
 (comments by anyone, replies, threads) has different rules for
 authorship, cardinality, editing, and length, and belongs in its own
 lexicon.
+
+### Key Suffixes: `_pk` and `_fk`
+
+Field names follow DwC-DP's key convention. In a DwC-DP table, `<table>_pk`
+is the row's own required, unique identifier and `<role>_fk` references
+another table's `_pk`, so it must resolve to a row there (e.g. `event_fk`,
+`identifiedBy_fk`). DwC-DP keeps the Darwin Core `…ID` terms
+(`occurrenceID`, `taxonID`, `identifiedByID`, …) alongside them as plain
+identifier values that nothing enforces.
+
+These lexicons apply the same split:
+
+- **`_fk`**: a field that references another record in these lexicons,
+  e.g. `occurrence.acceptedIdentification_fk` (a strongRef to an
+  identification) and the `*Remarks_fk` at-uris to `remark` records.
+- **`_pk`**: none yet. A record's own key is its AT-URI, which the protocol
+  supplies, so no record repeats it as a field.
+- **`…ID`**: only a Darwin Core identifier term holding a value, such as
+  `taxonID` (a URI in an external taxonomy, not a key into a table here).
+
+Underscores are valid in Lexicon field names, but `goat lex lint`'s
+`field-name-syntax` style rule flags them. CI accepts that finding for
+names ending in `_pk` or `_fk` only.
 
 ### Coordinates as Strings
 

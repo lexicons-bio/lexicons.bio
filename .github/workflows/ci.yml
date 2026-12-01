@@ -25,6 +25,25 @@ jobs:
           echo "${GOAT_SHA256}  goat.tar.gz" | sha256sum -c -
           tar -xzf goat.tar.gz -C "$RUNNER_TEMP" goat
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-      # Warnings fail the job too (goat exits non-zero on any lint).
+      # Warnings fail the job too, with one exception: field names ending in
+      # DwC-DP's `_pk` / `_fk` key suffixes. Underscores are valid in Lexicon
+      # field names but goat's `field-name-syntax` style rule flags them, so
+      # those specific findings are allowed; any other `field-name-syntax`
+      # finding still fails.
       - name: Lint lexicon schemas
-        run: goat lex lint lexicons/
+        run: |
+          goat lex lint lexicons/ || true
+          set +e
+          goat lex lint --json lexicons/ > "$RUNNER_TEMP/lint.jsonl"
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ] && [ ! -s "$RUNNER_TEMP/lint.jsonl" ]; then
+            echo "goat exited $status without reporting lints"
+            exit "$status"
+          fi
+          remaining=$(jq -c 'select(.["lint-name"] != "field-name-syntax" or (.message | test(": [a-z][A-Za-z0-9]*_(pk|fk)$") | not))' "$RUNNER_TEMP/lint.jsonl")
+          if [ -n "$remaining" ]; then
+            echo "Lint findings:"
+            echo "$remaining"
+            exit 1
+          fi
