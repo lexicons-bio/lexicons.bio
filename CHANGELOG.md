@@ -26,6 +26,17 @@ ship in subsequent versions until the prefix is dropped.
   `at-uri` references to `remark` records in the same repository.
 
 ### Changed
+- **Breaking:** new NSID version `bio.lexicons.temp.v0-2.*`, a copy of
+  `v0-1` with record-reference fields renamed from the generic `ID` suffix
+  to a `Ref` suffix, so `…ID` names only hold literal identifiers. `v0-1`
+  is left unchanged so existing records stay valid. Renames:
+  - `occurrence.acceptedIdentificationID` → `acceptedIdentificationRef`
+  - `occurrence.occurrenceRemarksID` → `occurrenceRemarksRef`
+  - `occurrence.eventRemarksID` → `eventRemarksRef`
+  - `identification.identificationRemarksID` → `identificationRemarksRef`
+
+  `taxonID` keeps its name: it is the Darwin Core term holding an external
+  taxon URI, not a record reference. The site now documents `v0-2`.
 - `bio.lexicons.temp.v0-1.media.license` — replace SPDX identifiers
   (`CC-BY-4.0`, …) with license URIs
   (`https://creativecommons.org/licenses/by/4.0/`, …). SPDX is primarily

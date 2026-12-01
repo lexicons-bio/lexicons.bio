@@ -1,7 +1,7 @@
-import occurrenceJson from "../../../lexicons/bio/lexicons/temp/v0-1/occurrence.json";
-import identificationJson from "../../../lexicons/bio/lexicons/temp/v0-1/identification.json";
-import mediaJson from "../../../lexicons/bio/lexicons/temp/v0-1/media.json";
-import remarkJson from "../../../lexicons/bio/lexicons/temp/v0-1/remark.json";
+import occurrenceJson from "../../../lexicons/bio/lexicons/temp/v0-2/occurrence.json";
+import identificationJson from "../../../lexicons/bio/lexicons/temp/v0-2/identification.json";
+import mediaJson from "../../../lexicons/bio/lexicons/temp/v0-2/media.json";
+import remarkJson from "../../../lexicons/bio/lexicons/temp/v0-2/remark.json";
 
 export interface LexiconDef {
   type: string;
@@ -62,7 +62,7 @@ export const MODELS: ModelConfig[] = [
       "A biodiversity observation — an organism at a place and time.",
     shortExample: JSON.stringify(
       {
-        $type: "bio.lexicons.temp.v0-1.occurrence",
+        $type: "bio.lexicons.temp.v0-2.occurrence",
         eventDate: "2024-06-12T08:45:00Z",
         decimalLatitude: "37.8716",
         decimalLongitude: "-122.2727",
@@ -72,12 +72,12 @@ export const MODELS: ModelConfig[] = [
     ),
     fullExample: JSON.stringify(
       {
-        $type: "bio.lexicons.temp.v0-1.occurrence",
+        $type: "bio.lexicons.temp.v0-2.occurrence",
         eventDate: "2024-06-12T08:45:00Z",
         decimalLatitude: "37.8716",
         decimalLongitude: "-122.2727",
         coordinateUncertaintyInMeters: 15,
-        occurrenceRemarksID: "at://did:plc:abc123.../bio.lexicons.temp.v0-1.remark/3k...",
+        occurrenceRemarksRef: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.remark/3k...",
         taxonID: "https://www.gbif.org/species/2880791",
         externalRecords: [
           {
@@ -85,13 +85,13 @@ export const MODELS: ModelConfig[] = [
             service: "inaturalist",
           },
         ],
-        acceptedIdentificationID: {
-          uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-1.identification/3k...",
+        acceptedIdentificationRef: {
+          uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.identification/3k...",
           cid: "bafyrei...",
         },
         media: [
           {
-            uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-1.media/3k...",
+            uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.media/3k...",
             cid: "bafyrei...",
           },
         ],
@@ -109,7 +109,7 @@ export const MODELS: ModelConfig[] = [
       "An image associated with an observation, with alt text and license.",
     shortExample: JSON.stringify(
       {
-        $type: "bio.lexicons.temp.v0-1.media",
+        $type: "bio.lexicons.temp.v0-2.media",
         image: {
           $type: "blob",
           ref: { $link: "bafyrei..." },
@@ -124,7 +124,7 @@ export const MODELS: ModelConfig[] = [
     ),
     fullExample: JSON.stringify(
       {
-        $type: "bio.lexicons.temp.v0-1.media",
+        $type: "bio.lexicons.temp.v0-2.media",
         image: {
           $type: "blob",
           ref: { $link: "bafyrei..." },
@@ -147,9 +147,9 @@ export const MODELS: ModelConfig[] = [
     description: "A taxonomic determination for an observation.",
     shortExample: JSON.stringify(
       {
-        $type: "bio.lexicons.temp.v0-1.identification",
+        $type: "bio.lexicons.temp.v0-2.identification",
         occurrence: {
-          uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-1.occurrence/3k...",
+          uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.occurrence/3k...",
           cid: "bafyrei...",
         },
         scientificName: "Aphelocoma californica",
@@ -160,15 +160,15 @@ export const MODELS: ModelConfig[] = [
     ),
     fullExample: JSON.stringify(
       {
-        $type: "bio.lexicons.temp.v0-1.identification",
+        $type: "bio.lexicons.temp.v0-2.identification",
         occurrence: {
-          uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-1.occurrence/3k...",
+          uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.occurrence/3k...",
           cid: "bafyrei...",
         },
         scientificName: "Aphelocoma californica (Vigors, 1839)",
         taxonRank: "species",
         taxonID: "https://www.gbif.org/species/2880791",
-        identificationRemarksID: "at://did:plc:abc123.../bio.lexicons.temp.v0-1.remark/3k...",
+        identificationRemarksRef: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.remark/3k...",
       },
       null,
       2
@@ -183,8 +183,8 @@ export const MODELS: ModelConfig[] = [
       "Free text filling a Darwin Core remarks term on another record, licensed on its own.",
     shortExample: JSON.stringify(
       {
-        $type: "bio.lexicons.temp.v0-1.remark",
-        subject: "at://did:plc:abc123.../bio.lexicons.temp.v0-1.occurrence/3k...",
+        $type: "bio.lexicons.temp.v0-2.remark",
+        subject: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.occurrence/3k...",
         dwcTerm: "occurrenceRemarks",
         body: "Heard calling from the same oak at dusk three nights running.",
       },
@@ -193,8 +193,8 @@ export const MODELS: ModelConfig[] = [
     ),
     fullExample: JSON.stringify(
       {
-        $type: "bio.lexicons.temp.v0-1.remark",
-        subject: "at://did:plc:abc123.../bio.lexicons.temp.v0-1.identification/3k...",
+        $type: "bio.lexicons.temp.v0-2.remark",
+        subject: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.identification/3k...",
         dwcTerm: "identificationRemarks",
         body: "Blue head and wings, white eyebrow, gray-brown back — classic California Scrub-Jay",
         license: "https://creativecommons.org/licenses/by/4.0/",
@@ -207,9 +207,9 @@ export const MODELS: ModelConfig[] = [
 
 /** Lexicon field -> DwC term_localName (when names differ) */
 export const FIELD_TO_DWC: Record<string, string> = {
-  occurrenceRemarksID: "occurrenceRemarks",
-  eventRemarksID: "eventRemarks",
-  identificationRemarksID: "identificationRemarks",
+  occurrenceRemarksRef: "occurrenceRemarks",
+  eventRemarksRef: "eventRemarks",
+  identificationRemarksRef: "identificationRemarks",
 };
 
 /** Fields that are AT Protocol infrastructure (no DwC mapping) */
@@ -220,7 +220,7 @@ export const ATPROTO_FIELDS = new Set([
   "aspectRatio",
   "width",
   "height",
-  "acceptedIdentificationID",
+  "acceptedIdentificationRef",
   "uri",
   "service",
 ]);

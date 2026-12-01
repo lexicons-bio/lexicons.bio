@@ -52,10 +52,10 @@ therefore live in `remark` records rather than inline strings, the same way
 images live in `media` records.
 
 The record being described points to its remarks with an `at-uri` field
-named for the Darwin Core term plus an `ID` suffix, e.g.
-`occurrence.occurrenceRemarksID`. Everywhere else in these lexicons, a
-field named for a Darwin Core term holds that term's value; the suffix
-keeps it that way, so a consumer mapping fields by name skips the
+named for the Darwin Core term plus a `Ref` suffix, e.g.
+`occurrence.occurrenceRemarksRef` (see [Reference Fields](#reference-fields-ref-suffix)).
+Everywhere else in these lexicons, a field named for a Darwin Core term
+holds that term's value; the suffix keeps it that way, so a consumer mapping fields by name skips the
 reference instead of exporting an AT-URI as remarks text. The direction of
 that reference matters:
 
@@ -68,7 +68,7 @@ that reference matters:
   scan of the author's entire remark collection, since `listRecords` cannot
   filter.
 - **Cardinality is enforced.** An occurrence has at most one
-  `occurrenceRemarksID`, so consumers never need a rule for picking among
+  `occurrenceRemarksRef`, so consumers never need a rule for picking among
   several (though AppViews do).
 - **Remarks can't be spoofed.** Author intent is explicit, rather than
   preserved by a convention like most recently-created remark referencing a
@@ -89,6 +89,28 @@ points at a remark about that record.
 (comments by anyone, replies, threads) has different rules for
 authorship, cardinality, editing, and length, and belongs in its own
 lexicon.
+
+### Reference Fields: `Ref` Suffix
+
+A field that references another record in these lexicons ends in `Ref`,
+e.g. `occurrence.acceptedIdentificationRef` (a strongRef) and the
+`*RemarksRef` at-uris. An `…ID` name holds only a literal identifier value,
+such as `taxonID` (an external taxon URI), never a record reference.
+
+DwC-DP models relationships with `<table>_pk` / `<role>_fk` key columns and
+keeps the Darwin Core `…ID` terms (`occurrenceID`, `identifiedByID`, …) as
+weak, unenforced identifiers. We deliberately don't mirror its spelling: our
+references are strongRefs or at-uris rather than key columns, and a record's
+own key is its AT-URI, which the protocol supplies, so there is no `_pk`
+field. (Underscored names also trip `goat lex lint`'s `field-name-syntax`
+rule.) On export the references map to DwC-DP as follows:
+
+| Field | DwC-DP equivalent |
+|---|---|
+| `occurrence.acceptedIdentificationRef` | `identification.isAcceptedIdentification = true` on the referenced identification (identification ↔ occurrence via `identification.occurrence_fk`) |
+| `occurrence.occurrenceRemarksRef` | `occurrence.occurrenceRemarks` (the remark's `body`) |
+| `occurrence.eventRemarksRef` | `event.eventRemarks` (the remark's `body`) |
+| `identification.identificationRemarksRef` | `identification.identificationRemarks` (the remark's `body`) |
 
 ### Coordinates as Strings
 
