@@ -33,7 +33,7 @@ export default function SchemaGraph() {
       <line x1="350" y1="100" x2="350" y2="140" stroke={palette.moss} strokeWidth="1" strokeDasharray="4 3" markerEnd="url(#schema-arr)" />
       <line x1="120" y1="90" x2="285" y2="160" stroke={palette.moss} strokeWidth="1" strokeDasharray="4 3" markerEnd="url(#schema-arr)" />
       <text x="358" y="124" fontSize="10" fill={palette.moss} fontFamily={fonts.mono}>
-        *Remarks_fk
+        *RemarksRef
       </text>
 
       <g>

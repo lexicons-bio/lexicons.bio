@@ -77,7 +77,7 @@ export const MODELS: ModelConfig[] = [
         decimalLatitude: "37.8716",
         decimalLongitude: "-122.2727",
         coordinateUncertaintyInMeters: 15,
-        occurrenceRemarks_fk: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.remark/3k...",
+        occurrenceRemarksRef: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.remark/3k...",
         taxonID: "https://www.gbif.org/species/2880791",
         externalRecords: [
           {
@@ -85,7 +85,7 @@ export const MODELS: ModelConfig[] = [
             service: "inaturalist",
           },
         ],
-        acceptedIdentification_fk: {
+        acceptedIdentificationRef: {
           uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.identification/3k...",
           cid: "bafyrei...",
         },
@@ -168,7 +168,7 @@ export const MODELS: ModelConfig[] = [
         scientificName: "Aphelocoma californica (Vigors, 1839)",
         taxonRank: "species",
         taxonID: "https://www.gbif.org/species/2880791",
-        identificationRemarks_fk: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.remark/3k...",
+        identificationRemarksRef: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.remark/3k...",
       },
       null,
       2
@@ -207,9 +207,9 @@ export const MODELS: ModelConfig[] = [
 
 /** Lexicon field -> DwC term_localName (when names differ) */
 export const FIELD_TO_DWC: Record<string, string> = {
-  occurrenceRemarks_fk: "occurrenceRemarks",
-  eventRemarks_fk: "eventRemarks",
-  identificationRemarks_fk: "identificationRemarks",
+  occurrenceRemarksRef: "occurrenceRemarks",
+  eventRemarksRef: "eventRemarks",
+  identificationRemarksRef: "identificationRemarks",
 };
 
 /** Fields that are AT Protocol infrastructure (no DwC mapping) */
@@ -220,7 +220,7 @@ export const ATPROTO_FIELDS = new Set([
   "aspectRatio",
   "width",
   "height",
-  "acceptedIdentification_fk",
+  "acceptedIdentificationRef",
   "uri",
   "service",
 ]);

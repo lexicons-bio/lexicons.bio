@@ -39,10 +39,10 @@
           },
           "identificationRemarks": {
             "type": "string",
-            "description": "DEPRECATED: use identificationRemarks_fk instead. Explanation or reasoning for this identification (Darwin Core dwc:identificationRemarks). Ignored when identificationRemarks_fk is also set.",
+            "description": "DEPRECATED: use identificationRemarksRef instead. Explanation or reasoning for this identification (Darwin Core dwc:identificationRemarks). Ignored when identificationRemarksRef is also set.",
             "maxLength": 3000
           },
-          "identificationRemarks_fk": {
+          "identificationRemarksRef": {
             "type": "string",
             "format": "at-uri",
             "description": "AT-URI of a bio.lexicons.temp.v0-2.remark record whose body explains the reasoning for this identification. The remark body maps to Darwin Core dwc:identificationRemarks."
