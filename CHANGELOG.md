@@ -40,6 +40,10 @@ ship in subsequent versions until the prefix is dropped.
 
   `taxonID` keeps its name: it is the Darwin Core term holding an external
   taxon URI, not a record reference. The site now documents `v0-2`.
+
+  `v0-2` also drops `identification.identificationRemarks`, the inline
+  string deprecated in `v0-1`; identification remarks are carried only by
+  `identificationRemarksRef`.
 - `bio.lexicons.temp.v0-1.media.license` — replace SPDX identifiers
   (`CC-BY-4.0`, …) with license URIs
   (`https://creativecommons.org/licenses/by/4.0/`, …). SPDX is primarily
