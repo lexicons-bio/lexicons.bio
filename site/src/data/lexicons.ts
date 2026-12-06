@@ -89,7 +89,7 @@ export const MODELS: ModelConfig[] = [
           uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.identification/3k...",
           cid: "bafyrei...",
         },
-        media: [
+        mediaRefs: [
           {
             uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.media/3k...",
             cid: "bafyrei...",
@@ -148,7 +148,7 @@ export const MODELS: ModelConfig[] = [
     shortExample: JSON.stringify(
       {
         $type: "bio.lexicons.temp.v0-2.identification",
-        occurrence: {
+        occurrenceRef: {
           uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.occurrence/3k...",
           cid: "bafyrei...",
         },
@@ -161,7 +161,7 @@ export const MODELS: ModelConfig[] = [
     fullExample: JSON.stringify(
       {
         $type: "bio.lexicons.temp.v0-2.identification",
-        occurrence: {
+        occurrenceRef: {
           uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.occurrence/3k...",
           cid: "bafyrei...",
         },
@@ -184,7 +184,7 @@ export const MODELS: ModelConfig[] = [
     shortExample: JSON.stringify(
       {
         $type: "bio.lexicons.temp.v0-2.remark",
-        subject: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.occurrence/3k...",
+        subjectRef: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.occurrence/3k...",
         dwcTerm: "occurrenceRemarks",
         body: "Heard calling from the same oak at dusk three nights running.",
       },
@@ -194,7 +194,7 @@ export const MODELS: ModelConfig[] = [
     fullExample: JSON.stringify(
       {
         $type: "bio.lexicons.temp.v0-2.remark",
-        subject: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.identification/3k...",
+        subjectRef: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.identification/3k...",
         dwcTerm: "identificationRemarks",
         body: "Blue head and wings, white eyebrow, gray-brown back — classic California Scrub-Jay",
         license: "https://creativecommons.org/licenses/by/4.0/",
@@ -214,7 +214,7 @@ export const FIELD_TO_DWC: Record<string, string> = {
 
 /** Fields that are AT Protocol infrastructure (no DwC mapping) */
 export const ATPROTO_FIELDS = new Set([
-  "occurrence",
+  "occurrenceRef",
   "image",
   "alt",
   "aspectRatio",

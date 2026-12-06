@@ -25,10 +25,10 @@ export default function SchemaGraph() {
       <line x1="155" y1="65" x2="285" y2="65" stroke={palette.moss} strokeWidth="1" markerEnd="url(#schema-arr)" />
       <line x1="415" y1="65" x2="545" y2="65" stroke={palette.moss} strokeWidth="1" markerEnd="url(#schema-arr)" />
       <text x="220" y="58" fontSize="10" fill={palette.moss} fontFamily={fonts.mono} textAnchor="middle">
-        occurrence
+        occurrenceRef
       </text>
       <text x="480" y="58" fontSize="10" fill={palette.moss} fontFamily={fonts.mono} textAnchor="middle">
-        media[]
+        mediaRefs[]
       </text>
       <line x1="350" y1="100" x2="350" y2="140" stroke={palette.moss} strokeWidth="1" strokeDasharray="4 3" markerEnd="url(#schema-arr)" />
       <line x1="120" y1="90" x2="285" y2="160" stroke={palette.moss} strokeWidth="1" strokeDasharray="4 3" markerEnd="url(#schema-arr)" />
@@ -44,8 +44,8 @@ export default function SchemaGraph() {
       <g>
         <rect x="285" y="30" width="130" height="70" fill={palette.forest} stroke={palette.forest} />
         <text x="297" y="52" fontSize="13" fontFamily={fonts.mono} fill={palette.bg}>occurrence</text>
-        <text x="297" y="70" fontSize="10" fontFamily={fonts.mono} fill="rgba(251,250,246,0.7)">·eventDate</text>
-        <text x="297" y="86" fontSize="10" fontFamily={fonts.mono} fill="rgba(251,250,246,0.55)">·lat ·lng ·media[]</text>
+        <text x="297" y="70" fontSize="10" fontFamily={fonts.mono} fill="rgba(251,250,246,0.7)">·eventDate ·lat</text>
+        <text x="297" y="86" fontSize="10" fontFamily={fonts.mono} fill="rgba(251,250,246,0.55)">·lng ·mediaRefs[]</text>
       </g>
       <g>
         <rect x="545" y="40" width="135" height="50" fill={palette.bg} stroke={palette.ink} strokeWidth="1" />

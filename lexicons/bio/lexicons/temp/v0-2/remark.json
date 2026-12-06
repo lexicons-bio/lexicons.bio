@@ -8,22 +8,22 @@
       "key": "tid",
       "record": {
         "type": "object",
-        "required": ["subject", "dwcTerm", "body"],
+        "required": ["subjectRef", "dwcTerm", "body"],
         "properties": {
-          "subject": {
+          "subjectRef": {
             "type": "string",
             "format": "at-uri",
             "description": "AT-URI of the record this remark describes, which should be the record whose forward reference points here. Lets the remark be understood and indexed on its own, and lets consumers detect a forward reference that points at the wrong remark."
           },
           "dwcTerm": {
             "type": "string",
-            "description": "The Darwin Core term this remark fills on its subject. Should correspond to the field that references this remark, e.g. occurrenceRemarks for occurrence.occurrenceRemarksRef.",
+            "description": "The Darwin Core term this remark fills on the record named by subjectRef. Should correspond to the field that references this remark, e.g. occurrenceRemarks for occurrence.occurrenceRemarksRef.",
             "knownValues": ["occurrenceRemarks", "eventRemarks", "identificationRemarks"],
             "maxLength": 128
           },
           "body": {
             "type": "string",
-            "description": "The text of the remark. Becomes the value of dwcTerm when the subject is exported to Darwin Core.",
+            "description": "The text of the remark. Becomes the value of dwcTerm when the subjectRef record is exported to Darwin Core.",
             "maxLength": 3000
           },
           "license": {

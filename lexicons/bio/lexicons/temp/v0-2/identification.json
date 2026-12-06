@@ -8,9 +8,9 @@
       "key": "tid",
       "record": {
         "type": "object",
-        "required": ["occurrence", "scientificName"],
+        "required": ["occurrenceRef", "scientificName"],
         "properties": {
-          "occurrence": {
+          "occurrenceRef": {
             "type": "ref",
             "ref": "com.atproto.repo.strongRef",
             "description": "A strong reference (CID + URI) to the occurrence being identified."

@@ -81,7 +81,7 @@ removed. Since neither side carries a CID, a client can generate both
 record keys up front and write an occurrence and its remarks in a single
 `com.atproto.repo.applyWrites` call.
 
-Each `remark` also names its `subject` and `dwcTerm`, so it is self-describing
+Each `remark` also names its `subjectRef` and `dwcTerm`, so it is self-describing
 when read on its own, and a consumer can check that a forward reference
 points at a remark about that record.
 
@@ -92,10 +92,16 @@ lexicon.
 
 ### Reference Fields: `Ref` Suffix
 
-A field that references another record in these lexicons ends in `Ref`,
-e.g. `occurrence.acceptedIdentificationRef` (a strongRef) and the
-`*RemarksRef` at-uris. An `…ID` name holds only a literal identifier value,
-such as `taxonID` (an external taxon URI), never a record reference.
+Field names say what kind of value a field holds:
+
+- **Embedded objects** get no suffix, e.g. `aspectRatio`, `externalRecords`.
+- **AT Protocol record references** (strongRefs and at-uris) end in `Ref`,
+  or `Refs` for an array, e.g. `identification.occurrenceRef`,
+  `occurrence.mediaRefs` and `remark.subjectRef`.
+- **References outside AT Protocol** keep their Darwin Core name, usually
+  `…ID`, e.g. `taxonID` (an external taxon URI).
+
+So an `…ID` name never holds a record reference.
 
 DwC-DP models relationships with `<table>_pk` / `<role>_fk` key columns and
 keeps the Darwin Core `…ID` terms (`occurrenceID`, `identifiedByID`, …) as
@@ -107,6 +113,9 @@ rule.) On export the references map to DwC-DP as follows:
 
 | Field | DwC-DP equivalent |
 |---|---|
+| `identification.occurrenceRef` | `identification.occurrence_fk` |
+| `occurrence.mediaRefs` | one `occurrence-media` row per entry (`occurrence_fk`, `media_fk`) |
+| `remark.subjectRef` | none; the remark's `body` fills `dwcTerm` on the subject's row |
 | `occurrence.acceptedIdentificationRef` | `identification.isAcceptedIdentification = true` on the referenced identification (identification ↔ occurrence via `identification.occurrence_fk`) |
 | `occurrence.occurrenceRemarksRef` | `occurrence.occurrenceRemarks` (the remark's `body`) |
 | `occurrence.eventRemarksRef` | `event.eventRemarks` (the remark's `body`) |

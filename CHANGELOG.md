@@ -27,13 +27,16 @@ ship in subsequent versions until the prefix is dropped.
 
 ### Changed
 - **Breaking:** new NSID version `bio.lexicons.temp.v0-2.*`, a copy of
-  `v0-1` with record-reference fields renamed from the generic `ID` suffix
-  to a `Ref` suffix, so `…ID` names only hold literal identifiers. `v0-1`
-  is left unchanged so existing records stay valid. Renames:
+  `v0-1` in which every AT Protocol record reference ends in `Ref` (`Refs`
+  for arrays), so `…ID` names only hold literal identifiers. `v0-1` is left
+  unchanged so existing records stay valid. Renames:
   - `occurrence.acceptedIdentificationID` → `acceptedIdentificationRef`
   - `occurrence.occurrenceRemarksID` → `occurrenceRemarksRef`
   - `occurrence.eventRemarksID` → `eventRemarksRef`
   - `identification.identificationRemarksID` → `identificationRemarksRef`
+  - `identification.occurrence` → `occurrenceRef`
+  - `occurrence.media` → `mediaRefs`
+  - `remark.subject` → `subjectRef`
 
   `taxonID` keeps its name: it is the Darwin Core term holding an external
   taxon URI, not a record reference. The site now documents `v0-2`.
