@@ -49,7 +49,7 @@ dates, that prose is potentially a creative work, so it should be possible
 to attribute and license it on its own (see
 [#5](https://github.com/lexicons-bio/lexicons.bio/issues/5)). Remarks
 therefore live in `remark` records rather than inline strings, the same way
-images live in `media` records.
+media files live in `media` records.
 
 The record being described points to its remarks with an `at-uri` field
 named for the Darwin Core term plus a `Ref` suffix, e.g.

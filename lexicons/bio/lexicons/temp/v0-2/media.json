@@ -4,21 +4,19 @@
   "defs": {
     "main": {
       "type": "record",
-      "description": "A media record for a biodiversity observation. Stores image blobs with metadata such as alt text, aspect ratio, and license.",
+      "description": "A media record for a biodiversity observation, such as an image, sound recording, or video, with metadata such as a description and license.",
       "key": "tid",
       "record": {
         "type": "object",
-        "required": ["image"],
         "properties": {
-          "image": {
+          "file": {
             "type": "blob",
-            "accept": ["image/jpeg", "image/png", "image/webp"],
-            "maxSize": 10000000,
-            "description": "The image blob reference."
+            "accept": ["image/*", "audio/*", "video/*"],
+            "description": "The media file. On export to DwC-DP, the blob's MIME type gives format and mediaType, and a URL that serves the blob gives accessURI."
           },
-          "alt": {
+          "description": {
             "type": "string",
-            "description": "Alt text description of the image for accessibility.",
+            "description": "Text that can stand in for the media when it can't be seen or heard, e.g. as the alt text of an image (Dublin Core dcterms:description).",
             "maxLength": 1000
           },
           "aspectRatio": {
@@ -42,7 +40,7 @@
     },
     "aspectRatio": {
       "type": "object",
-      "description": "Width and height of an image, used for proper display before loading.",
+      "description": "Width and height of an image or video, used for proper display before loading.",
       "required": ["width", "height"],
       "properties": {
         "width": {
