@@ -117,7 +117,7 @@ export default function Layout() {
             ml: { xs: "auto", sm: 0 },
           }}
         >
-          v0.1-draft
+          v0.2-draft
         </Box>
         <Box
           component="a"

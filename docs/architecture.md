@@ -2,23 +2,25 @@
 
 ## Record Relationships
 
-The lexicons follow a star schema with the occurrence record at the center. Identifications reference occurrences, occurrences reference media, and occurrences and identifications reference their remarks. Most references use `com.atproto.repo.strongRef`, a pair of URI + CID that creates an immutable, content-addressed link. References to remarks use a bare `at-uri` instead; see [Remarks as Separate Records](#remarks-as-separate-records).
+The lexicons follow a star schema with the occurrence record at the center. Identifications reference occurrences, occurrences reference media, and occurrences and identifications reference their remarks. Most references use `com.atproto.repo.strongRef`, a pair of URI + CID that creates an immutable, content-addressed link. References to remarks use a bare `at-uri` instead; see [Remarks as Separate Records](#remarks-as-separate-records). So does `occurrence.acceptedIdentificationRef`; see [Accepted Identification as an `at-uri`](#accepted-identification-as-an-at-uri).
 
 ## Key Design Decisions
 
 ### Taxonomy in Identifications, Not Occurrences
 
-Unlike traditional biodiversity databases where taxonomy is part of the observation record, our occurrences contain no taxonomy fields. Instead:
+Unlike traditional biodiversity databases where taxonomy is part of the observation record, our occurrences contain no taxonomy fields beyond the exceptions below. Instead:
 
 1. Users submit an **occurrence** (photos, location, date)
 2. Users submit **identification** records referencing that occurrence
-3. The appview computes a **community consensus** from all identifications
+3. Appviews or other agents compute **community consensus** from all identifications
 
 This enables:
 - Observations without knowing the species ("What is this?")
 - Multiple competing identifications with different confidence levels
 - Community-driven consensus building, similar to iNaturalist
 - Full identification history preserved in the decentralized network
+
+The exceptions are `occurrence.taxonID` and `occurrence.acceptedIdentificationRef`, which record the owner's choice of taxon and, when there is one, the identification it came from. They keep the owner's taxon available even if identifications by others are deleted or never existed, and they let the owner say which identification they accept.
 
 ### Flat Record Structure
 
@@ -40,6 +42,23 @@ References to a specific version of a record use AT Protocol's `com.atproto.repo
 - **`cid`**: Content identifier (hash of the record content)
 
 The CID ensures that a reference always points to a specific version of the target record. If the target is updated, the CID changes, making the reference point to the historical version.
+
+### Accepted Identification as an `at-uri`
+
+`identification.occurrenceRef` is a `strongRef`, so an identification
+records the exact version of the occurrence it was based on. If
+`occurrence.acceptedIdentificationRef` were also a `strongRef`, the two
+records would pin each other's CIDs, and whichever was written second would
+change the CID the other one pins. In the common case of an occurrence with
+a single identification that its author accepts, one side would always be
+stale (see [#53](https://github.com/lexicons-bio/lexicons.bio/issues/53)).
+
+Of the two, the identification's pin matters more: it tells consumers that
+the facts an identification was based on may have changed since it was
+made. So `acceptedIdentificationRef` is a bare `at-uri`. Revising the
+accepted identification (a `putRecord` to the same URI) leaves the
+occurrence unchanged. The tradeoff is that the occurrence alone can't show
+whether the identification changed after it was accepted.
 
 ### Remarks as Separate Records
 

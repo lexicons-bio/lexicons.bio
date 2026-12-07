@@ -85,10 +85,8 @@ export const MODELS: ModelConfig[] = [
             service: "inaturalist",
           },
         ],
-        acceptedIdentificationRef: {
-          uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.identification/3k...",
-          cid: "bafyrei...",
-        },
+        acceptedIdentificationRef:
+          "at://did:plc:abc123.../bio.lexicons.temp.v0-2.identification/3k...",
         mediaRefs: [
           {
             uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.media/3k...",
