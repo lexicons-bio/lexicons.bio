@@ -106,17 +106,17 @@ export const MODELS: ModelConfig[] = [
     lexicon: mediaJson as unknown as Lexicon,
     classes: ["Media"],
     description:
-      "An image associated with an observation, with alt text and license.",
+      "An image, sound, or video from an observation, with a description and license.",
     shortExample: JSON.stringify(
       {
         $type: "bio.lexicons.temp.v0-2.media",
-        image: {
+        file: {
           $type: "blob",
           ref: { $link: "bafyrei..." },
           mimeType: "image/jpeg",
           size: 204800,
         },
-        alt: "California Scrub-Jay perched on oak branch",
+        description: "California Scrub-Jay perched on oak branch",
         license: "https://creativecommons.org/licenses/by/4.0/",
       },
       null,
@@ -125,13 +125,13 @@ export const MODELS: ModelConfig[] = [
     fullExample: JSON.stringify(
       {
         $type: "bio.lexicons.temp.v0-2.media",
-        image: {
+        file: {
           $type: "blob",
           ref: { $link: "bafyrei..." },
           mimeType: "image/jpeg",
           size: 204800,
         },
-        alt: "California Scrub-Jay perched on oak branch",
+        description: "California Scrub-Jay perched on oak branch",
         aspectRatio: { width: 4032, height: 3024 },
         license: "https://creativecommons.org/licenses/by/4.0/",
       },
@@ -215,8 +215,7 @@ export const FIELD_TO_DWC: Record<string, string> = {
 /** Fields that are AT Protocol infrastructure (no DwC mapping) */
 export const ATPROTO_FIELDS = new Set([
   "occurrenceRef",
-  "image",
-  "alt",
+  "file",
   "aspectRatio",
   "width",
   "height",

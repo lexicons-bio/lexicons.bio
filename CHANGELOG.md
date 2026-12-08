@@ -44,6 +44,12 @@ ship in subsequent versions until the prefix is dropped.
   `v0-2` also drops `identification.identificationRemarks`, the inline
   string deprecated in `v0-1`; identification remarks are carried only by
   `identificationRemarksRef`.
+
+  `v0-2` generalizes `media` beyond images (#56): the `image` blob is
+  renamed `file`, accepts image, audio, and video MIME types, is no longer
+  required, and has no `maxSize` (#48), leaving size limits to PDSes and
+  appviews. `alt` is replaced by `description` (Dublin Core
+  `dcterms:description`), which also applies to sound and video.
 - `bio.lexicons.temp.v0-1.media.license` — replace SPDX identifiers
   (`CC-BY-4.0`, …) with license URIs
   (`https://creativecommons.org/licenses/by/4.0/`, …). SPDX is primarily
