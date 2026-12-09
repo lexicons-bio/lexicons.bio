@@ -41,6 +41,11 @@ ship in subsequent versions until the prefix is dropped.
   `taxonID` keeps its name: it is the Darwin Core term holding an external
   taxon URI, not a record reference. The site now documents `v0-2`.
 
+  `v0-2` also changes `occurrence.acceptedIdentificationRef` from a
+  `com.atproto.repo.strongRef` to a bare `at-uri`, so an occurrence and
+  its accepted identification no longer pin each other's CIDs, which left
+  one of them always stale (#53).
+
   `v0-2` also drops `identification.identificationRemarks`, the inline
   string deprecated in `v0-1`; identification remarks are carried only by
   `identificationRemarksRef`.

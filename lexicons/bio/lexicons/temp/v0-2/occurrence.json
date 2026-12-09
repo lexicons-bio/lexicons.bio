@@ -57,12 +57,12 @@
           "taxonID": {
             "type": "string",
             "format": "uri",
-            "description": "Identified taxon the occurrence user has accepted, preferably a stable URI (e.g. a GBIF species URI). Derived from identification specified by acceptedIdentificationRef. Must be accompanied by acceptedIdentificationRef. Represents a more specific version of the DarwinCore equivalent (Darwin Core dwc:taxonID)."
+            "description": "Identifier for the taxon the occurrence user has accepted (e.g. a GBIF species URI). If acceptedIdentificationRef is present, should identify the same taxon as that identification. A more specific version of Darwin Core dwc:taxonID."
           },
           "acceptedIdentificationRef": {
-            "type": "ref",
-            "ref": "com.atproto.repo.strongRef",
-            "description": "Identification accepted by the occurrence user as the source of taxonID. Must be accompanied by taxonID. Indirectly maps to Darwin Core dwc:isAcceptedIdentification."
+            "type": "string",
+            "format": "at-uri",
+            "description": "Identifier of the bio.lexicons.temp.v0-2.identification accepted by the occurrence user as the source of taxonID. Should be accompanied by taxonID. Indirectly maps to Darwin Core dwc:isAcceptedIdentification."
           },
           "externalRecords": {
             "type": "array",
