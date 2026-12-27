@@ -24,13 +24,15 @@ ship in subsequent versions until the prefix is dropped.
   `bio.lexicons.temp.v0-1.occurrence.eventRemarksID`, and
   `bio.lexicons.temp.v0-1.identification.identificationRemarksID` —
   `at-uri` references to `remark` records in the same repository.
+- `bio.lexicons.temp.v0-2.acceptance` — the occurrence owner's acceptance of
+  an identification, with a copy of the accepted taxon. Lives in the
+  occurrence's repository under the same record key.
 
 ### Changed
 - **Breaking:** new NSID version `bio.lexicons.temp.v0-2.*`, a copy of
   `v0-1` in which every AT Protocol record reference ends in `Ref` (`Refs`
   for arrays), so `…ID` names only hold literal identifiers. `v0-1` is left
   unchanged so existing records stay valid. Renames:
-  - `occurrence.acceptedIdentificationID` → `acceptedIdentificationRef`
   - `occurrence.occurrenceRemarksID` → `occurrenceRemarksRef`
   - `occurrence.eventRemarksID` → `eventRemarksRef`
   - `identification.identificationRemarksID` → `identificationRemarksRef`
@@ -41,10 +43,10 @@ ship in subsequent versions until the prefix is dropped.
   `taxonID` keeps its name: it is the Darwin Core term holding an external
   taxon URI, not a record reference. The site now documents `v0-2`.
 
-  `v0-2` also changes `occurrence.acceptedIdentificationRef` from a
-  `com.atproto.repo.strongRef` to a bare `at-uri`, so an occurrence and
-  its accepted identification no longer pin each other's CIDs, which left
-  one of them always stale (#53).
+  `v0-2` also removes `occurrence.acceptedIdentificationID` and
+  `occurrence.taxonID`, replaced by the new `acceptance` record. Accepting
+  or switching an identification no longer edits the occurrence, which
+  changed its CID and made every identification on it look outdated (#53).
 
   `v0-2` also drops `identification.identificationRemarks`, the inline
   string deprecated in `v0-1`; identification remarks are carried only by
