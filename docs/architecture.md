@@ -2,7 +2,7 @@
 
 ## Record Relationships
 
-The lexicons follow a star schema with the occurrence record at the center. Identifications reference occurrences, acceptances reference an occurrence and the identification its owner accepted, occurrences reference media, and occurrences and identifications reference their remarks. Most references use `com.atproto.repo.strongRef`, a pair of URI + CID that creates an immutable, content-addressed link. References to remarks use a bare `at-uri` instead; see [Remarks as Separate Records](#remarks-as-separate-records). So does `acceptance.occurrenceRef`; see [Acceptance as a Separate Record](#acceptance-as-a-separate-record).
+The lexicons follow a star schema with the occurrence record at the center. Identifications reference occurrences, acceptances reference both, occurrences reference media, and occurrences and identifications reference their remarks. Most references use `com.atproto.repo.strongRef`, a pair of URI + CID that creates an immutable, content-addressed link. References to remarks use a bare `at-uri` instead; see [Remarks as Separate Records](#remarks-as-separate-records). So does `acceptance.occurrenceRef`; see [Acceptance as a Separate Record](#acceptance-as-a-separate-record).
 
 ## Key Design Decisions
 
@@ -20,7 +20,7 @@ This enables:
 - Community-driven consensus building, similar to iNaturalist
 - Full identification history preserved in the decentralized network
 
-The owner's choice of identification is also kept off the occurrence, in an `acceptance` record; see [Acceptance as a Separate Record](#acceptance-as-a-separate-record).
+The identification the owner accepts is also kept off the occurrence; see [Acceptance as a Separate Record](#acceptance-as-a-separate-record).
 
 ### Flat Record Structure
 
@@ -45,38 +45,17 @@ The CID ensures that a reference always points to a specific version of the targ
 
 ### Acceptance as a Separate Record
 
-Accepting an identification is not the same as making one: an owner may be
-happy to go with someone else's identification without holding it as their
-own opinion. An `acceptance` record says so, and pins the exact version
-accepted with a `strongRef`.
+If the occurrence held the accepted identification, accepting or switching
+one would change the occurrence's CID and make every identification on it
+look outdated, even though the evidence did not change.
 
-It is a separate record because `identification.occurrenceRef` is a
-`strongRef` to the version of the occurrence that was identified. If the
-occurrence held the accepted identification or its taxon, accepting or
-switching an identification would edit the occurrence, change its CID, and
-make every identification on it look outdated even though the evidence did
-not change. (If both sides were `strongRef`s, one would always be stale; see
-[#53](https://github.com/lexicons-bio/lexicons.bio/issues/53).)
+An `acceptance` uses its occurrence's repository and record key, like
+Bluesky's `app.bsky.feed.threadgate`. A lexicon cannot enforce this, so
+consumers must check it. No record means nothing has been accepted yet.
 
-- **Same repository, same record key.** An acceptance lives in the
-  occurrence's repository under the occurrence's record key, the convention
-  Bluesky uses for `app.bsky.feed.threadgate`. A client holding an
-  occurrence can fetch its acceptance with one `getRecord`, there is at most
-  one per occurrence, and only the owner can write it. A lexicon cannot
-  enforce this, so writers must follow it and consumers should ignore an
-  acceptance whose repository or record key does not match its
-  `occurrenceRef`.
-- **`occurrenceRef` is an `at-uri`.** Acceptance is not a judgment of the
-  evidence, so it does not pin a version of the occurrence.
-- **The taxon fields are a copy** of those on the pinned version of the
-  identification. They keep the accepted taxon readable if the
-  identification is later edited or deleted.
-- **No acceptance record means nothing has been accepted yet.** Switching
-  overwrites the record; withdrawing acceptance deletes it.
-
-The cost is an extra record. An owner who identifies their own observation
-and accepts that identification makes three writes: occurrence,
-identification, acceptance.
+The cost is three writes when owners accept their own identification. The
+name is not `identification.acceptance` because the generated TypeScript
+fails to compile when `identification` is also a record.
 
 ### Remarks as Separate Records
 
@@ -154,14 +133,10 @@ rule.) On export the references map to DwC-DP as follows:
 | `occurrence.mediaRefs` | one `occurrence-media` row per entry (`occurrence_fk`, `media_fk`) |
 | `remark.subjectRef` | none; the remark's `body` fills `dwcTerm` on the subject's row |
 | `acceptance.identificationRef` | `identification.isAcceptedIdentification = true` on the referenced identification |
-| `acceptance.occurrenceRef` | none; selects the `occurrence` row that `acceptance.taxonID` fills |
+| `acceptance.occurrenceRef` | none; `acceptance.taxonID` fills `occurrence.taxonID` on that row |
 | `occurrence.occurrenceRemarksRef` | `occurrence.occurrenceRemarks` (the remark's `body`) |
 | `occurrence.eventRemarksRef` | `event.eventRemarks` (the remark's `body`) |
 | `identification.identificationRemarksRef` | `identification.identificationRemarks` (the remark's `body`) |
-
-`occurrence.taxonID` in DwC-DP comes from `acceptance.taxonID`. An occurrence
-with no acceptance exports with no `taxonID` and no identification marked
-accepted.
 
 ### Coordinates as Strings
 

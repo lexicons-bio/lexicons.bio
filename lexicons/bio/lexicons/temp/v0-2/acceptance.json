@@ -4,7 +4,7 @@
   "defs": {
     "main": {
       "type": "record",
-      "description": "The occurrence owner's acceptance of an identification, their own or someone else's, without claiming it as their own opinion. The record key must match the record key of the occurrence, and the record must be in the same repository as the occurrence. Lexicon validation cannot enforce this, so consumers should ignore an acceptance that breaks it. An occurrence with no acceptance record has no accepted identification yet.",
+      "description": "The occurrence owner's acceptance of an identification, without claiming it as their own opinion. Must share the occurrence's repository and record key; its taxon fields are copied from the pinned identification.",
       "key": "tid",
       "record": {
         "type": "object",
@@ -13,39 +13,39 @@
           "occurrenceRef": {
             "type": "string",
             "format": "at-uri",
-            "description": "AT-URI of the bio.lexicons.temp.v0-2.occurrence record this acceptance is for."
+            "description": "AT-URI of the occurrence."
           },
           "identificationRef": {
             "type": "ref",
             "ref": "com.atproto.repo.strongRef",
-            "description": "A strong reference (CID + URI) to the exact version of the bio.lexicons.temp.v0-2.identification record being accepted. Its occurrenceRef should name the same occurrence. Indirectly maps to Darwin Core dwc:isAcceptedIdentification."
+            "description": "The exact version of the identification being accepted (indirectly maps to Darwin Core dwc:isAcceptedIdentification)."
           },
           "scientificName": {
             "type": "string",
-            "description": "The full scientific name, with authorship and date information if known (Darwin Core dwc:scientificName). Copied from the version of the identification pinned by identificationRef, as are the other taxon fields, so the accepted taxon stays readable if that identification is edited or deleted.",
+            "description": "Full scientific name, with authorship and date if known (Darwin Core dwc:scientificName).",
             "maxLength": 256
           },
           "taxonRank": {
             "type": "string",
-            "description": "The taxonomic rank of the identification (Darwin Core dwc:taxonRank). Copied from the pinned identification.",
+            "description": "Taxonomic rank (Darwin Core dwc:taxonRank).",
             "knownValues": ["kingdom", "phylum", "class", "order", "family", "genus", "species", "subspecies", "variety", "form"],
             "default": "species",
             "maxLength": 32
           },
           "kingdom": {
             "type": "string",
-            "description": "Taxonomic kingdom for disambiguating homonyms (Darwin Core dwc:kingdom). Copied from the pinned identification.",
+            "description": "Taxonomic kingdom, for disambiguating homonyms (Darwin Core dwc:kingdom).",
             "maxLength": 64
           },
           "taxonID": {
             "type": "string",
             "format": "uri",
-            "description": "Stable URI for the identified taxon (e.g. a GBIF species URI). Copied from the pinned identification. Maps to Darwin Core dwc:taxonID."
+            "description": "Stable URI for the taxon, e.g. a GBIF species URI (Darwin Core dwc:taxonID)."
           },
           "createdAt": {
             "type": "string",
             "format": "datetime",
-            "description": "When the owner accepted this identification. Set again when they switch to a different one, since the record key is the occurrence's and does not carry this time."
+            "description": "When the owner accepted this identification."
           }
         }
       }

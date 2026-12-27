@@ -175,8 +175,7 @@ export const MODELS: ModelConfig[] = [
     slug: "acceptance",
     lexicon: acceptanceJson as unknown as Lexicon,
     classes: [],
-    description:
-      "The observation owner's acceptance of an identification, stored under the occurrence's record key.",
+    description: "The observation owner's acceptance of an identification.",
     shortExample: JSON.stringify(
       {
         $type: "bio.lexicons.temp.v0-2.acceptance",

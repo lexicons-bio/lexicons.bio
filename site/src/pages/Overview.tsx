@@ -28,7 +28,7 @@ export default function Overview() {
         <Box component="span" sx={{ fontFamily: fonts.mono }}>media</Box>,{" "}
         <Box component="span" sx={{ fontFamily: fonts.mono }}>remark</Box>. Cross-record links use{" "}
         <Box component="span" sx={{ fontFamily: fonts.mono }}>com.atproto.repo.strongRef</Box>, except links
-        to remarks and from an acceptance to its occurrence, which use a bare{" "}
+        to remarks and from acceptance to occurrence, which use a bare{" "}
         <Box component="span" sx={{ fontFamily: fonts.mono }}>at-uri</Box>.
       </Box>
 
