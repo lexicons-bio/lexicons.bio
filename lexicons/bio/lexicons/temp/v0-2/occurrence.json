@@ -54,16 +54,6 @@
             "format": "at-uri",
             "description": "AT-URI of a bio.lexicons.temp.v0-2.remark record whose body holds comments or notes about the event (the time and place) of this occurrence. The remark body maps to Darwin Core dwc:eventRemarks."
           },
-          "taxonID": {
-            "type": "string",
-            "format": "uri",
-            "description": "Identifier for the taxon the occurrence user has accepted (e.g. a GBIF species URI). If acceptedIdentificationRef is present, should identify the same taxon as that identification. A more specific version of Darwin Core dwc:taxonID."
-          },
-          "acceptedIdentificationRef": {
-            "type": "string",
-            "format": "at-uri",
-            "description": "Identifier of the bio.lexicons.temp.v0-2.identification accepted by the occurrence user as the source of taxonID. Should be accompanied by taxonID. Indirectly maps to Darwin Core dwc:isAcceptedIdentification."
-          },
           "externalRecords": {
             "type": "array",
             "description": "Records of this same occurrence held outside this lexicon, whether in another AT Protocol lexicon (such as an app.gainforest.dwc.occurrence record) or on a service outside the network entirely (such as an iNaturalist observation). Intended for consumers cross-linking between platforms and for deduplicating observations across them. Has no DwC-DP equivalent; on Darwin Core export the entry URIs concatenate into dwc:otherCatalogNumbers.",

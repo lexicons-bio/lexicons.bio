@@ -1,0 +1,54 @@
+{
+  "lexicon": 1,
+  "id": "bio.lexicons.temp.v0-2.acceptance",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "The occurrence owner's acceptance of an identification, without claiming it as their own opinion. Must share the occurrence's repository and record key; its taxon fields are copied from the pinned identification.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["occurrenceRef", "identificationRef", "scientificName", "createdAt"],
+        "properties": {
+          "occurrenceRef": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT-URI of the occurrence."
+          },
+          "identificationRef": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "The exact version of the identification being accepted (indirectly maps to Darwin Core dwc:isAcceptedIdentification)."
+          },
+          "scientificName": {
+            "type": "string",
+            "description": "Full scientific name, with authorship and date if known (Darwin Core dwc:scientificName).",
+            "maxLength": 256
+          },
+          "taxonRank": {
+            "type": "string",
+            "description": "Taxonomic rank (Darwin Core dwc:taxonRank).",
+            "knownValues": ["kingdom", "phylum", "class", "order", "family", "genus", "species", "subspecies", "variety", "form"],
+            "default": "species",
+            "maxLength": 32
+          },
+          "kingdom": {
+            "type": "string",
+            "description": "Taxonomic kingdom, for disambiguating homonyms (Darwin Core dwc:kingdom).",
+            "maxLength": 64
+          },
+          "taxonID": {
+            "type": "string",
+            "format": "uri",
+            "description": "Stable URI for the taxon, e.g. a GBIF species URI (Darwin Core dwc:taxonID)."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the owner accepted this identification."
+          }
+        }
+      }
+    }
+  }
+}

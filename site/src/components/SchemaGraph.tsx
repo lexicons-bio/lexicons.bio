@@ -3,10 +3,10 @@ import { palette, fonts } from "../theme";
 export default function SchemaGraph() {
   return (
     <svg
-      viewBox="0 0 700 200"
+      viewBox="0 -80 700 280"
       style={{ width: "100%", display: "block" }}
       role="img"
-      aria-label="Star schema: identification links to occurrence by strongRef, occurrence links to media by strongRef, and occurrence and identification link to remark by at-uri"
+      aria-label="Star schema: identification links to occurrence by strongRef, occurrence links to media by strongRef, acceptance links to identification by strongRef and to occurrence by at-uri, and occurrence and identification link to remark by at-uri"
     >
       <defs>
         <marker
@@ -35,6 +35,20 @@ export default function SchemaGraph() {
       <text x="358" y="124" fontSize="10" fill={palette.moss} fontFamily={fonts.mono}>
         *RemarksRef
       </text>
+      <line x1="87" y1="-20" x2="87" y2="40" stroke={palette.moss} strokeWidth="1" markerEnd="url(#schema-arr)" />
+      <line x1="155" y1="-45" x2="310" y2="30" stroke={palette.moss} strokeWidth="1" strokeDasharray="4 3" markerEnd="url(#schema-arr)" />
+      <text x="95" y="14" fontSize="10" fill={palette.moss} fontFamily={fonts.mono}>
+        identificationRef
+      </text>
+      <text x="245" y="-14" fontSize="10" fill={palette.moss} fontFamily={fonts.mono}>
+        occurrenceRef
+      </text>
+
+      <g>
+        <rect x="20" y="-70" width="135" height="50" fill={palette.bg} stroke={palette.ink} strokeWidth="1" />
+        <text x="32" y="-50" fontSize="12" fontFamily={fonts.mono} fill={palette.ink}>acceptance</text>
+        <text x="32" y="-32" fontSize="10" fontFamily={fonts.mono} fill={palette.inkFaint}>owner's choice</text>
+      </g>
 
       <g>
         <rect x="20" y="40" width="135" height="50" fill={palette.bg} stroke={palette.ink} strokeWidth="1" />

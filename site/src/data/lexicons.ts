@@ -1,5 +1,6 @@
 import occurrenceJson from "../../../lexicons/bio/lexicons/temp/v0-2/occurrence.json";
 import identificationJson from "../../../lexicons/bio/lexicons/temp/v0-2/identification.json";
+import acceptanceJson from "../../../lexicons/bio/lexicons/temp/v0-2/acceptance.json";
 import mediaJson from "../../../lexicons/bio/lexicons/temp/v0-2/media.json";
 import remarkJson from "../../../lexicons/bio/lexicons/temp/v0-2/remark.json";
 
@@ -78,15 +79,12 @@ export const MODELS: ModelConfig[] = [
         decimalLongitude: "-122.2727",
         coordinateUncertaintyInMeters: 15,
         occurrenceRemarksRef: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.remark/3k...",
-        taxonID: "https://www.gbif.org/species/2880791",
         externalRecords: [
           {
             uri: "https://www.inaturalist.org/observations/123456789",
             service: "inaturalist",
           },
         ],
-        acceptedIdentificationRef:
-          "at://did:plc:abc123.../bio.lexicons.temp.v0-2.identification/3k...",
         mediaRefs: [
           {
             uri: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.media/3k...",
@@ -173,6 +171,44 @@ export const MODELS: ModelConfig[] = [
     ),
   },
   {
+    name: "Acceptance",
+    slug: "acceptance",
+    lexicon: acceptanceJson as unknown as Lexicon,
+    classes: [],
+    description: "The observation owner's acceptance of an identification.",
+    shortExample: JSON.stringify(
+      {
+        $type: "bio.lexicons.temp.v0-2.acceptance",
+        occurrenceRef: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.occurrence/3k...",
+        identificationRef: {
+          uri: "at://did:plc:def456.../bio.lexicons.temp.v0-2.identification/3k...",
+          cid: "bafyrei...",
+        },
+        scientificName: "Aphelocoma californica",
+        createdAt: "2024-06-13T17:20:00Z",
+      },
+      null,
+      2
+    ),
+    fullExample: JSON.stringify(
+      {
+        $type: "bio.lexicons.temp.v0-2.acceptance",
+        occurrenceRef: "at://did:plc:abc123.../bio.lexicons.temp.v0-2.occurrence/3k...",
+        identificationRef: {
+          uri: "at://did:plc:def456.../bio.lexicons.temp.v0-2.identification/3k...",
+          cid: "bafyrei...",
+        },
+        scientificName: "Aphelocoma californica (Vigors, 1839)",
+        taxonRank: "species",
+        kingdom: "Animalia",
+        taxonID: "https://www.gbif.org/species/2880791",
+        createdAt: "2024-06-13T17:20:00Z",
+      },
+      null,
+      2
+    ),
+  },
+  {
     name: "Remark",
     slug: "remark",
     lexicon: remarkJson as unknown as Lexicon,
@@ -218,7 +254,7 @@ export const ATPROTO_FIELDS = new Set([
   "aspectRatio",
   "width",
   "height",
-  "acceptedIdentificationRef",
+  "identificationRef",
   "uri",
   "service",
 ]);
